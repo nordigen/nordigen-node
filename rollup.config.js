@@ -3,6 +3,7 @@ import commonjs from '@rollup/plugin-commonjs';
 import json from '@rollup/plugin-json';
 import resolve from '@rollup/plugin-node-resolve';
 import esbuild from 'rollup-plugin-esbuild';
+import copy from 'rollup-plugin-copy';
 
 const entries = ['lib/index.js'];
 
@@ -18,6 +19,11 @@ const plugins = [
     esbuild({
         target: 'node16',
         minify: true,
+    }),
+    copy({
+        targets: [
+            { src: 'types/*', dest: 'dist' },
+        ],
     }),
 ];
 
